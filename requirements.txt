@@ -1,0 +1,54 @@
+# ============================================================
+# SUPER KIT DE DEPENDENCIAS - SISTEMA DE INVENTARIO SENIAT
+# ============================================================
+# Este archivo contiene las librerías esenciales para el proyecto
+# y librerías avanzadas para convertir cualquier PC en un entorno
+# de desarrollo profesional de Python.
+
+# ------------------------------------------------------------
+# 1. NÚCLEO DEL PROYECTO (Esenciales)
+# ------------------------------------------------------------
+pyinstaller>=6.0.0      # Crear archivos .exe
+qrcode>=7.4.2           # Generación de códigos QR
+Pillow>=10.0.0          # Manejo de imágenes (Logo, QR)
+customtkinter>=5.2.0    # Interfaz de usuario moderna y profesional
+
+# ------------------------------------------------------------
+# 2. CIENCIA DE DATOS Y ANÁLISIS (Avanzado)
+# ------------------------------------------------------------
+numpy>=1.24.0           # Cálculos matemáticos avanzados
+pandas>=2.0.0           # Manejo de tablas y grandes volúmenes de datos
+matplotlib>=3.7.0       # Gráficos y visualizaciones profesionales
+seaborn>=0.12.0         # Visualización de datos estadísticos
+scipy>=1.10.0           # Algoritmos científicos y técnicos
+
+# ------------------------------------------------------------
+# 3. AUTOMATIZACIÓN Y ARCHIVOS (Esencial)
+# ------------------------------------------------------------
+openpyxl>=3.1.0         # Lectura/Escritura de archivos Excel (.xlsx)
+xlrd>=2.0.0             # Compatibilidad con archivos Excel antiguos (.xls)
+python-docx>=0.8.11     # Creación y edición de documentos Word
+python-dotenv>=1.0.0    # Manejo de variables de entorno y seguridad
+
+# ------------------------------------------------------------
+# 4. REDES, WEB Y API (Avanzado)
+# ------------------------------------------------------------
+requests>=2.31.0        # Peticiones HTTP (Conexión con servidores/APIs)
+urllib3>=2.0.0          # Utilidades de red
+beautifulsoup4>=4.12.0  # Extracción de datos de sitios web (Web Scraping)
+
+# ------------------------------------------------------------
+# 5. UTILIDADES, SISTEMA Y SEGURIDAD (Esencial)
+# ------------------------------------------------------------
+psutil>=5.9.0           # Monitoreo de memoria, CPU y hardware
+cryptography>=41.0.0    # Cifrado de datos y seguridad avanzada
+rich>=13.0.0            # Formato de texto y tablas en terminal (Hermoso)
+tqdm>=4.65.0            # Barras de progreso para procesos largos
+colorama>=0.4.6         # Colores en la consola de comandos
+keyboard>=0.13.5        # Control y escucha del teclado (Automation)
+
+# ------------------------------------------------------------
+# 6. BASES DE DATOS (Opcional/Avanzado)
+# ------------------------------------------------------------
+sqlalchemy>=2.0.0       # Manejo avanzado de base de datos (ORM)
+# NOTA: SQLite3 ya está incluido en el núcleo de Python.
