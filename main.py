@@ -1,6 +1,6 @@
 import tkinter as tk
-from ui import InventoryApp
-import seed_data
+from src.ui.ui import InventoryApp
+from src.core import seed_data
 
 def main():
     root = tk.Tk()
