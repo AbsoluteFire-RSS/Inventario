@@ -1,4 +1,5 @@
 import tkinter as tk
+import os
 from src.ui.ui import InventoryApp
 from src.core import seed_data
 
@@ -7,10 +8,12 @@ def main():
     # Icono de la ventana si existiera, o configuraciones globales extra
     try:
         # Intentar poner un icono si existe en la carpeta (opcional)
-        start_icon = tk.PhotoImage(file="icon.png")
-        root.iconphoto(True, start_icon)
-    except:
-        pass
+        icon_path = "assets/logo_unexca.png"
+        if os.path.exists(icon_path):
+            start_icon = tk.PhotoImage(file=icon_path)
+            root.iconphoto(True, start_icon)
+    except Exception as e:
+        print(f"No se pudo cargar el icono: {e}")
         
     app = InventoryApp(root)
     

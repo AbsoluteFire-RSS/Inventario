@@ -7,15 +7,16 @@ from datetime import datetime
 class ExcelImportManager:
     """Gestor de importación de datos desde Excel"""
     
-    def __init__(self, parent, database_manager, current_user=None):
+    def __init__(self, parent, database_manager, current_user=None, current_user_role=None):
         self.parent = parent
         self.db = database_manager
         self.current_user = current_user
+        self.current_user_role = current_user_role
         self.imported_data = None
         
     def show_import_dialog(self):
         """Mostrar diálogo de importación"""
-        if not self.current_user or 'Administrador' not in self.current_user_role:
+        if not self.current_user_role or 'Administrador' not in self.current_user_role:
             messagebox.showerror("Acceso Denegado", "Solo los administradores pueden importar datos desde Excel")
             return
         

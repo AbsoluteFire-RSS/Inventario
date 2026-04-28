@@ -12,6 +12,7 @@ pyinstaller>=6.0.0      # Crear archivos .exe
 qrcode>=7.4.2           # Generación de códigos QR
 Pillow>=10.0.0          # Manejo de imágenes (Logo, QR)
 customtkinter>=5.2.0    # Interfaz de usuario moderna y profesional
+tkcalendar>=1.6.1       # Selector de fechas y calendario
 
 # ------------------------------------------------------------
 # 2. CIENCIA DE DATOS Y ANÁLISIS (Avanzado)
@@ -28,6 +29,7 @@ scipy>=1.10.0           # Algoritmos científicos y técnicos
 openpyxl>=3.1.0         # Lectura/Escritura de archivos Excel (.xlsx)
 xlrd>=2.0.0             # Compatibilidad con archivos Excel antiguos (.xls)
 python-docx>=0.8.11     # Creación y edición de documentos Word
+reportlab>=4.0.0        # Generación de documentos PDF
 python-dotenv>=1.0.0    # Manejo de variables de entorno y seguridad
 
 # ------------------------------------------------------------
@@ -50,5 +52,6 @@ keyboard>=0.13.5        # Control y escucha del teclado (Automation)
 # ------------------------------------------------------------
 # 6. BASES DE DATOS (Opcional/Avanzado)
 # ------------------------------------------------------------
+duckdb>=0.9.0           # Motor de base de datos analítico ultrarrápido
 sqlalchemy>=2.0.0       # Manejo avanzado de base de datos (ORM)
 # NOTA: SQLite3 ya está incluido en el núcleo de Python.
