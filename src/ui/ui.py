@@ -121,8 +121,10 @@ class InventoryApp:
     def log_audit(self, action, details):
         if self.current_user:
             try:
-                self.db.execute_query("INSERT INTO audit_log (user, action, details) VALUES (?, ?, ?)", 
-                                    (self.current_user, action, details))
+                self.db.execute_query("""
+                    INSERT INTO detailed_audit (user, action, module, details, timestamp)
+                    VALUES (?, ?, ?, ?, CURRENT_TIMESTAMP)
+                """, (self.current_user, action, "General", details))
             except Exception as e:
                 print(f"Error logging audit: {e}")
 
@@ -1072,7 +1074,7 @@ class InventoryApp:
         
         try:
             # Corregir el parámetro pasado a ExcelImportManager
-            import_manager = ExcelImportManager(self.root, self.db, self.current_user_role)
+            import_manager = ExcelImportManager(self.root, self.db, self.current_user, self.current_user_role)
             import_manager.show_import_dialog()
         except Exception as e:
             messagebox.showerror("Error", f"No se pudo iniciar el módulo de importación: {str(e)}")
@@ -1310,7 +1312,7 @@ class InventoryApp:
             damaged = self.db.fetch_all("SELECT COUNT(*) FROM assets WHERE status IN ('Dañado', 'En reparación')")[0][0]
             total_value = self.db.fetch_all("SELECT SUM(value) FROM assets")[0][0] or 0.0
             iso_compliant = self.db.fetch_all("SELECT COUNT(*) FROM assets WHERE iso_standard != 'N/A'")[0][0]
-            audit_logs = self.db.fetch_all("SELECT COUNT(*) FROM audit_log")[0][0]
+            audit_logs = self.db.fetch_all("SELECT COUNT(*) FROM detailed_audit")[0][0]
             
             stats_text = f"""
 📈 ESTADÍSTICAS ACTUALES DEL SISTEMA:
